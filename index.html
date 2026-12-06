@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set the corner heights of a synthetic cell and inspect how the saddle determines contour connectivity.">
+  <title>Contour Saddle Cell Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab contour">
+  <div class="intro"><div><h1>Contour Saddle Cell Lab</h1><p>Set the corner heights of a synthetic cell and inspect how the saddle determines contour connectivity.</p></div><a href="https://github.com/netcodermike/contour-saddle-cell-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Bilinear cell and level contour</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Level contour inside a cell defined by four adjustable corner heights"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+      <label>Example<select id="preset"><option value="nw">NW and SE connected</option><option value="ne">NE and SW connected</option><option value="saddle">Exactly through saddle</option><option value="single">Single crossing segment</option></select></label>
+        <fieldset><legend>Corner heights</legend><div class="fields">
+        <label>NW<input id="nw" type="number" min="-50" max="50" step="0.1" value="4"></label>
+        <label>NE<input id="ne" type="number" min="-50" max="50" step="0.1" value="-2"></label>
+        <label>SW<input id="sw" type="number" min="-50" max="50" step="0.1" value="-3"></label>
+        <label>SE<input id="se" type="number" min="-50" max="50" step="0.1" value="5"></label>
+        </div></fieldset><label>Contour level <output id="level-value"></output><input id="level" type="range" min="-50" max="50" step="0.1" value="0"></label>
+      <details><summary>How it works</summary><p>The corner heights define a bilinear surface. The edge crossings are interpolated linearly, and the sign of the shifted-corner determinant resolves which crossings connect in an alternating cell.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
