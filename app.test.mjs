@@ -27,3 +27,13 @@ test('single segments and exact-boundary cases preserve topology', () => {
   assert.deepEqual(boundary.segments, [[[.5, 0], [.5, 1]]]);
   assert.equal(contourCell([0, 0, 0, 0], 0).levelEverywhere, true);
 });
+
+test('large and tiny heights retain finite contour geometry', () => {
+  for (const scale of [1e-200, 1e200]) {
+    const cell = contourCell([scale, -scale, scale, -scale], 0);
+    assert.deepEqual(cell.saddle.point, [.5, .5]);
+    assert.equal(cell.segments.length, 4);
+    assert.ok(cell.segments.flat(2).every(Number.isFinite));
+    assert.deepEqual(contourCell([0, 0, scale, -scale], 0).segments, [[[.5, 0], [.5, 1]]]);
+  }
+});

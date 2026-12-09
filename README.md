@@ -1,5 +1,7 @@
 # Contour Saddle Cell Lab
 
+When the current corners define an interior saddle, **Set contour to saddle level** moves the contour directly to its four-branch crossing.
+
 Set the corner heights of a synthetic cell and inspect how the saddle determines contour connectivity.
 
 [Open the browser app](https://surfingcoder.com/apps/contour-saddle-cell-lab/)
